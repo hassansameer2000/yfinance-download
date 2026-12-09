@@ -1,0 +1,4 @@
+gspread>=6.2,<7
+google-auth>=2.40,<3
+pandas>=2.2,<4
+yfinance>=0.2.60,<2
