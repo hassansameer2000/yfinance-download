@@ -37,4 +37,4 @@ jobs:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           INITIAL_START_DATE: ${{ secrets.INITIAL_START_DATE }}
-        run: python google_sheet_updater.py
+        run: python main.py
