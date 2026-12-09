@@ -1,4 +1,4 @@
-name: Update Google Sheets Close Prices
+name: yfinance-download
 
 on:
   schedule:
