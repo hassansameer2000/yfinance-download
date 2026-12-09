@@ -322,7 +322,7 @@ def download_close_prices(ticker_start_dates: dict[str, date], end_exclusive: da
                 series = pd.to_numeric(frame[ticker], errors="coerce")
                 for timestamp, value in series.items():
                     if pd.notna(value):
-                        prices[ticker][timestamp.date()] = float(value)
+                        prices[ticker][timestamp.date()] = round(float(value), 2)
 
     if successful_batches == 0 and ticker_start_dates:
         detail = "\n".join(failed_batches)
