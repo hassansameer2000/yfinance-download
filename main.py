@@ -85,7 +85,7 @@ def parse_date(value: Any) -> date | None:
 
     # Google Sheets/Excel serial date, should a cell be returned as a number.
     try:
-        serial = float(text)
+        serial = (text)
         if 1 <= serial <= 100000:
             return (datetime(1899, 12, 30) + timedelta(days=serial)).date()
     except (TypeError, ValueError, OverflowError):
@@ -255,9 +255,9 @@ def extract_close_frame(downloaded: pd.DataFrame, tickers: list[str]) -> pd.Data
     return close_frame
 
 
-def download_close_prices(ticker_start_dates: dict[str, date], end_exclusive: date) -> dict[str, dict[date, float]]:
+def download_close_prices(ticker_start_dates: dict[str, date], end_exclusive: date) -> dict[str, dict[date, ]]:
     """Download unadjusted daily Close data in controlled ticker batches."""
-    prices: dict[str, dict[date, float]] = defaultdict(dict)
+    prices: dict[str, dict[date, ]] = defaultdict(dict)
     grouped: dict[date, list[str]] = defaultdict(list)
     for ticker, first_date in ticker_start_dates.items():
         grouped[first_date].append(ticker)
@@ -322,7 +322,7 @@ def download_close_prices(ticker_start_dates: dict[str, date], end_exclusive: da
                 series = pd.to_numeric(frame[ticker], errors="coerce")
                 for timestamp, value in series.items():
                     if pd.notna(value):
-                        prices[ticker][timestamp.date()] = round(float(value), 2)
+                        prices[ticker][timestamp.date()] = round(float(value), 4)
 
     if successful_batches == 0 and ticker_start_dates:
         detail = "\n".join(failed_batches)
