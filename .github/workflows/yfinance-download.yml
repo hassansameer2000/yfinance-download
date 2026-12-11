@@ -32,6 +32,16 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
+      - name: Check schedule and execution time
+        run: |
+          echo "Scheduled expression: ${{ github.event.schedule }}"
+          echo "UTC time:"
+          date -u
+          echo "IST time:"
+          TZ=Asia/Kolkata date
+          echo "Workflow run ID: ${{ github.run_id }}"
+          echo "Workflow attempt: ${{ github.run_attempt }}"
+
       - name: Update Google Sheets from Yahoo Finance
         env:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
