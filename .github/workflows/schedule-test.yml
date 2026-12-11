@@ -28,3 +28,5 @@ jobs:
           date -u
           echo "IST time:"
           TZ=Asia/Kolkata date
+          echo "Workflow run ID: ${{ github.run_id }}"
+          echo "Workflow attempt: ${{ github.run_attempt }}"
