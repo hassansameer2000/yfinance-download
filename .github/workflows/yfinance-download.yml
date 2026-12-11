@@ -2,8 +2,7 @@ name: yfinance-download
 
 on:
   schedule:
-    - cron: "5 8 * * 2-6"
-      timezone: "Asia/Kolkata"
+    - cron: "35 2 * * 2-6"
   workflow_dispatch:
 
 permissions:
